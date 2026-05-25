@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palindrome Checker</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    overflow:hidden;
+}
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#00ffff33,transparent 30%),
+    radial-gradient(circle at bottom right,#ff00ff33,transparent 30%),
+    linear-gradient(135deg,#020617,#0f172a);
+}
+
+.card{
+    width:430px;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    border-radius:28px;
+    padding:35px;
+    text-align:center;
+    z-index:2;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+h1{
+    color:white;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.desc{
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:#1e293b;
+    color:white;
+    font-size:17px;
+}
+
+input:focus{
+    box-shadow:0 0 20px #00ffff88;
+}
+
+button{
+    width:100%;
+    margin-top:18px;
+    padding:15px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(135deg,#06b6d4,#9333ea);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.result{
+    margin-top:25px;
+    display:none;
+}
+
+.result img{
+    width:230px;
+    height:230px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+.result h2{
+    color:white;
+    font-size:28px;
+}
+
+.yes{
+    color:#22c55e;
+}
+
+.no{
+    color:#ef4444;
+}
+
+.footer{
+    margin-top:25px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+.footer span{
+    color:#00ffff;
+    font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+
+    <h1>Palindrome</h1>
+
+    <div class="desc">
+        So'z teskari yozilganda ham bir xil chiqadimi?
+    </div>
+
+    <input type="text" id="text" placeholder="Masalan: non">
+
+    <button onclick="checkPalindrome()">
+        Tekshirish
+    </button>
+
+    <div class="result" id="result">
+
+       
+        <img id="resultImage" src="">
+
+        
+        <h2 id="resultText"></h2>
+
+    </div>
+
+    <div class="footer">
+        Created by <span>Qodirjonov Laziz</span>
+    </div>
+
+</div>
+
+<script>
+
+const yesImage = "yes.png";
+
+const noImage = "no.png";
+
+
+function checkPalindrome(){
+
+    let text = document.getElementById("text").value;
+
+    let clean = text
+    .toLowerCase()
+    .replace(/[^a-z0-9а-яё]/gi,'');
+
+    let reversed = clean.split('').reverse().join('');
+
+    let result = document.getElementById("result");
+    let resultImage = document.getElementById("resultImage");
+    let resultText = document.getElementById("resultText");
+
+    result.style.display = "block";
+
+    if(clean === ""){
+
+        resultImage.src = noImage;
+
+        resultText.innerHTML = "Matn yoz";
+        resultText.className = "no";
+
+    }
+
+    else if(clean === reversed){
+
+        resultImage.src = yesImage;
+
+        resultText.innerHTML = "YEEEES Mos tushdi";
+        resultText.className = "yes";
+
+    }
+
+    else{
+
+        resultImage.src = noImage;
+
+        resultText.innerHTML = "YOOOQ tushmadi";
+        resultText.className = "no";
+
+    }
+
+}
+
+document.getElementById("text").addEventListener("keypress",function(e){
+
+    if(e.key === "Enter"){
+        checkPalindrome();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
